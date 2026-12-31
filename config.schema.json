@@ -1,0 +1,156 @@
+{
+  "pluginAlias": "ProBreezeOmniDry",
+  "pluginType": "platform",
+  "singular": true,
+  "strictValidation": false,
+  "headerDisplay": "Local control of the **Pro Breeze OmniDry 20L** (PB-D-24-WF), without the cloud. Other models are not supported.",
+  "footerDisplay": "Not affiliated with Pro Breeze or Tuya. [Help and supported models](https://github.com/andybyrne55/homebridge-probreeze-omnidry#readme)",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name in the log",
+        "type": "string",
+        "default": "Pro Breeze OmniDry 20L"
+      },
+      "devices": {
+        "title": "Dehumidifiers",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "name",
+            "ip",
+            "deviceId",
+            "localKey",
+            "tankAlert"
+          ],
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string",
+              "default": "Dehumidifier",
+              "description": "What you call it in the Home app and with Siri, for example \"Bedroom Dehumidifier\"."
+            },
+            "ip": {
+              "title": "IP address",
+              "type": "string",
+              "format": "ipv4",
+              "placeholder": "192.168.1.50",
+              "description": "Give the unit a fixed IP address on your router."
+            },
+            "deviceId": {
+              "title": "Device ID",
+              "type": "string",
+              "description": "From the Tuya account the unit is paired to. The README explains how to find it."
+            },
+            "localKey": {
+              "title": "Local key",
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 16,
+              "description": "16 characters, found together with the device ID. It changes if the unit is paired with an app again."
+            },
+            "laundrySwitch": {
+              "title": "Laundry switch",
+              "type": "boolean",
+              "default": true,
+              "description": "Dries without stopping, with the fan on high."
+            },
+            "nightSwitch": {
+              "title": "Night switch",
+              "type": "boolean",
+              "default": true,
+              "description": "Quiet running for the night. With both switches off, the unit is in auto mode."
+            },
+            "humiditySensor": {
+              "title": "Humidity sensor",
+              "type": "boolean",
+              "default": true,
+              "description": "A separate sensor, for automations and the climate summary of the room."
+            },
+            "temperatureSensor": {
+              "title": "Temperature sensor",
+              "type": "boolean",
+              "default": true
+            },
+            "tankAlert": {
+              "title": "Tank full alert",
+              "type": "string",
+              "default": "leak",
+              "oneOf": [
+                {
+                  "title": "Leak sensor",
+                  "enum": [
+                    "leak"
+                  ]
+                },
+                {
+                  "title": "Contact sensor (opens when full)",
+                  "enum": [
+                    "contact"
+                  ]
+                },
+                {
+                  "title": "No alert",
+                  "enum": [
+                    "none"
+                  ]
+                }
+              ],
+              "description": "The Home app can notify you when it trips."
+            },
+            "debug": {
+              "title": "Debug logging",
+              "type": "boolean",
+              "default": false,
+              "description": "Log every message to and from the unit. Keys are never logged."
+            }
+          }
+        }
+      }
+    }
+  },
+  "layout": [
+    {
+      "key": "devices",
+      "type": "array",
+      "orderable": false,
+      "title": "Dehumidifiers",
+      "buttonText": "Add dehumidifier",
+      "items": [
+        {
+          "type": "div",
+          "items": [
+            "devices[].name",
+            "devices[].ip",
+            "devices[].deviceId",
+            "devices[].localKey",
+            {
+              "type": "fieldset",
+              "title": "In the Home app",
+              "expandable": true,
+              "expanded": true,
+              "items": [
+                "devices[].laundrySwitch",
+                "devices[].nightSwitch",
+                "devices[].humiditySensor",
+                "devices[].temperatureSensor",
+                "devices[].tankAlert"
+              ]
+            },
+            {
+              "type": "fieldset",
+              "title": "Troubleshooting",
+              "expandable": true,
+              "expanded": false,
+              "items": [
+                "devices[].debug"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

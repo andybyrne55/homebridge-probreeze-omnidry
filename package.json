@@ -1,0 +1,62 @@
+{
+  "name": "homebridge-probreeze-omnidry",
+  "displayName": "Pro Breeze OmniDry 20L",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Local HomeKit control for the Pro Breeze OmniDry 20L dehumidifier (PB-D-24-WF): no cloud, live updates, verified commands.",
+  "author": "Andrew Byrne",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/andybyrne55/homebridge-probreeze-omnidry#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andybyrne55/homebridge-probreeze-omnidry.git"
+  },
+  "bugs": {
+    "url": "https://github.com/andybyrne55/homebridge-probreeze-omnidry/issues"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "supports-hap",
+    "homebridge",
+    "homekit",
+    "dehumidifier",
+    "tuya",
+    "local",
+    "pro breeze",
+    "probreeze",
+    "omnidry"
+  ],
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "config.schema.json",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || ^26.0.0",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "scripts": {
+    "build": "rimraf ./dist && tsc",
+    "build:test": "rimraf ./dist-test && tsc -p tsconfig.test.json",
+    "lint": "eslint . --max-warnings=0",
+    "test": "npm run build:test && node --test --test-concurrency=1 \"dist-test/test/**/*.test.js\"",
+    "prepublishOnly": "npm run lint && npm test && npm run build",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "tuya-local-dehumidifier": "^1.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.2.0",
+    "eslint": "^10.9.0",
+    "homebridge": "^2.4.0",
+    "rimraf": "^6.1.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.67.0"
+  }
+}
