@@ -1,7 +1,7 @@
 {
   "name": "homebridge-probreeze-omnidry",
   "displayName": "Pro Breeze OmniDry 20L",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Local HomeKit control for the Pro Breeze OmniDry 20L dehumidifier (PB-D-24-WF): no cloud, live updates, verified commands.",
   "author": "Andrew Byrne",
@@ -48,7 +48,7 @@
     "prepack": "npm run build"
   },
   "dependencies": {
-    "tuya-local-dehumidifier": "^1.0.0"
+    "tuya-local-dehumidifier": "^1.0.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -11,7 +11,7 @@ mean. If you have another OmniDry model and can test it, [contributions are welc
 
 - **Local.** The plugin talks to the unit directly and makes no internet connections.
 - **True state.** Changes made on the unit show up in the Home app straight away. A command counts as done only when the unit
-  reports the new value; otherwise it is retried, and if that fails the Home app returns to the real value.
+  reports the new value; otherwise it is retried. If that fails, the Home app is told so and shows the real value again.
 - **Keeps its names.** The Home app likes to replace the names of controls with "Switch" and "Switch 2", which confuses Siri.
   The plugin puts them back. Names you choose yourself in the Home app are kept, and win over the name in the settings.
 
